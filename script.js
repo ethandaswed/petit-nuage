@@ -1,6 +1,9 @@
 var PHONE="972559955591";
 var T={
-nHome:["Accueil","Home","בית"],nCakes:["Douceurs","Sweets","קינוחים"],nCustom:["Sur mesure","Custom","אישי"],nAllerg:["Allergènes","Allergens","אלרגנים"],nAbout:["À propos","About","אודות"],nOrder:["Commander","Order","הזמנה"],
+siteTitle:["Petit Nuage – Pâtisserie","Petit Nuage – Patisserie","פטיט נואז – קונדיטוריה"],
+ticker:["🍮 Flan · 🥧 Tarte · 🍫 Brownies · 🍪 Cookies · 🧁 Chouquettes · 🎂 Layer cake · 🍓 Fraisier · 🍮 Flan · 🥧 Tarte · 🍫 Brownies · 🍪 Cookies · 🧁 Chouquettes · 🎂 Layer cake · 🍓 Fraisier · ","🍮 Flan · 🥧 Tart · 🍫 Brownies · 🍪 Cookies · 🧁 Choux puffs · 🎂 Layer cake · 🍓 Strawberry cake · 🍮 Flan · 🥧 Tart · 🍫 Brownies · 🍪 Cookies · 🧁 Choux puffs · 🎂 Layer cake · 🍓 Strawberry cake · ","🍮 פלאן · 🥧 טארט · 🍫 בראוניז · 🍪 עוגיות · 🧁 פחזניות · 🎂 עוגת שכבות · 🍓 עוגת תותים · 🍮 פלאן · 🥧 טארט · 🍫 בראוניז · 🍪 עוגיות · 🧁 פחזניות · 🎂 עוגת שכבות · 🍓 עוגת תותים · "],
+nHome:["Accueil","Home","בית"],nCakes:["Douceurs","Sweets","קינוחים"],nCustom:["Sur mesure","Custom","אישי"],nAllerg:["Allergènes","Allergens","אלרגנים"],nAbout:["À propos","About","אודות"],nOrder:["Commande","Order","הזמנה"],
+hEyebrow:["Pâtisserie maison · Créations sur commande","Homemade patisserie · Made to order","קונדיטוריה ביתית · הכנה לפי הזמנה"],
 hTitle:["Des gâteaux doux comme un nuage.","Cakes as soft as a cloud.","עוגות רכות כמו ענן."],
 hText:["Choisissez votre douceur, halavi ou parvé, ajoutez un message ou une plaque en pâte à sucre, et envoyez votre commande sur WhatsApp en un clic.","Pick your treat, halavi or parve, add a message or a fondant plaque, and send your order on WhatsApp in one tap.","בחרו קינוח, חלבי או פרווה, הוסיפו ברכה או שלט מבצק סוכר ושלחו את ההזמנה בוואטסאפ בלחיצה אחת."],
 hB1:["Voir les douceurs","Browse sweets","לצפייה בקינוחים"],hB2:["Commander","Order now","להזמנה"],
@@ -51,12 +54,15 @@ var CAKES=[
 {e:"🧁",c:"#ffe0ec",cat:"s",u:"n",k:"b",m:1,a:[0,1],i:"fl bu eg su",n:["Chouquettes","Chouquettes","כדורי שו מתוקים"],d:["Petits choux dorés parsemés de sucre perlé.","Golden choux puffs topped with pearl sugar.","כדורי שו זהובים עם סוכר פנינים."]}
 ];
 var $=function(s){return document.querySelector(s)};
-var LI=0,cat="all",ex={},par=false;
-try{var sv=localStorage.getItem("pn-lang");if(sv!==null)LI=+sv;else{var nl=(navigator.language||"fr").slice(0,2);LI=nl==="he"?2:nl==="en"?1:0}}catch(e){}
+var locale=(navigator.language||"fr").toLowerCase(),browserLang=locale.split("-")[0];
+var isIsrael=locale.slice(-3)==="-il"||Intl.DateTimeFormat().resolvedOptions().timeZone==="Asia/Jerusalem";
+var LI=browserLang==="he"||isIsrael?2:browserLang==="en"?1:0,cat="all",ex={},par=false;
+try{var sv=localStorage.getItem("pn-lang-v2");if(sv!==null&&["0","1","2"].indexOf(sv)>-1)LI=+sv}catch(e){}
 var t=function(k){return T[k][LI]};
 var algs=function(c){var a=c.a.slice();if(c.m)a.push(2);return a.sort()};
 
 function applyLang(){
+  document.title=t("siteTitle");
   document.documentElement.lang=["fr","en","he"][LI];document.documentElement.dir=LI===2?"rtl":"ltr";
   document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
   document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
@@ -98,7 +104,7 @@ function formSync(){
 }
 document.addEventListener("click",function(e){
   var x;
-  if(x=e.target.closest("[data-lang]")){LI=+x.dataset.lang;try{localStorage.setItem("pn-lang",LI)}catch(_){}applyLang();return}
+  if(x=e.target.closest("[data-lang]")){LI=+x.dataset.lang;try{localStorage.setItem("pn-lang-v2",LI)}catch(_){}applyLang();return}
   if(x=e.target.closest("[data-cat]")){cat=x.dataset.cat;renderCats();renderGrid();return}
   if(x=e.target.closest("[data-al]")){var i=+x.dataset.al;ex[i]=!ex[i];renderCats();renderGrid();return}
   if(e.target.closest("[data-par]")){par=!par;renderCats();renderGrid();return}

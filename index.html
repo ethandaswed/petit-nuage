@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="he" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Petit Nuage – Pâtisserie</title>
+<title>פטיט נואז – קונדיטוריה</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261128-5">
 </head>
 <body data-m="a">
 <div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><b>PN</b></div>
@@ -21,13 +21,62 @@
   </nav>
   <div class="langs"><button data-lang="0">FR</button><button data-lang="1">EN</button><button data-lang="2">עב</button></div>
 </header>
-<div class="ticker" aria-hidden="true"><span>🍮 Flan · 🥧 Tarte · 🍫 Brownies · 🍪 Cookies · 🧁 Chouquettes · 🎂 Layer cake · 🍓 Fraisier · 🍮 Flan · 🥧 Tarte · 🍫 Brownies · 🍪 Cookies · 🧁 Chouquettes · 🎂 Layer cake · 🍓 Fraisier · </span></div>
+<div class="ticker" aria-hidden="true"><span data-i="ticker"></span></div>
 <main>
 <section class="v" id="home">
   <div class="hero">
-    <div><h1 data-i="hTitle"></h1><p data-i="hText"></p>
+    <div class="hero-copy"><p class="eyebrow"><span>✦</span><span data-i="hEyebrow"></span><span>✦</span></p><h1 data-i="hTitle"></h1><p data-i="hText"></p>
       <div class="row"><button class="btn" data-go="cakes" data-i="hB1"></button><button class="btn alt" data-go="order" data-i="hB2"></button></div></div>
-    <div class="cloud" aria-hidden="true"><span class="cake-monogram">PN</span><em>✦</em><em>✦</em><em>✦</em></div>
+    <div class="cloud" aria-hidden="true">
+      <svg class="cake-art" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cakeSponge" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#f8dfb8"/>
+            <stop offset="1" stop-color="#d9a875"/>
+          </linearGradient>
+          <linearGradient id="cakeCream" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#fffdf5"/>
+            <stop offset="1" stop-color="#ead8bd"/>
+          </linearGradient>
+          <linearGradient id="cakeBerry" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#d98578"/>
+            <stop offset="1" stop-color="#a94745"/>
+          </linearGradient>
+          <linearGradient id="cakeGold" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#ead7b3"/>
+            <stop offset=".5" stop-color="#a77b45"/>
+            <stop offset="1" stop-color="#f5e8ce"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="180" cy="301" rx="125" ry="15" fill="#80624b" opacity=".12"/>
+        <path d="M170 273h20l11 22h-42z" fill="url(#cakeGold)"/>
+        <ellipse cx="180" cy="295" rx="29" ry="5" fill="#d5bd98"/>
+        <path d="M166 292h28l8 7h-44z" fill="url(#cakeGold)"/>
+        <path d="M71 267q109-22 218 0l-9 13q-100 20-200 0z" fill="url(#cakeCream)" stroke="#ae8959" stroke-width="2"/>
+        <ellipse cx="180" cy="267" rx="109" ry="15" fill="#fffdf8" stroke="#ae8959" stroke-width="2"/>
+        <ellipse cx="180" cy="267" rx="91" ry="9" fill="#f3e7d5"/>
+        <path d="M86 218q94-18 188 0l-8 49q-86 18-172 0z" fill="url(#cakeSponge)" stroke="#a97854" stroke-width="1.5"/>
+        <path d="M84 237q96 17 192 0l-3 15q-93 17-186 0z" fill="url(#cakeCream)"/>
+        <path d="M90 218q90-17 180 0v10q-90 18-180 0z" fill="url(#cakeBerry)"/>
+        <ellipse cx="180" cy="218" rx="90" ry="14" fill="#fffaf0" stroke="#bd9b75" stroke-width="1.5"/>
+        <path d="M108 167q72-15 144 0l-7 51q-65 14-130 0z" fill="url(#cakeSponge)" stroke="#a97854" stroke-width="1.5"/>
+        <path d="M106 185q74 15 148 0l-3 13q-71 15-142 0z" fill="url(#cakeCream)"/>
+        <path d="M111 167q69-14 138 0v9q-69 15-138 0z" fill="url(#cakeBerry)"/>
+        <ellipse cx="180" cy="167" rx="69" ry="12" fill="#fffaf0" stroke="#bd9b75" stroke-width="1.5"/>
+        <path d="M130 122q50-13 100 0l-6 45q-44 12-88 0z" fill="url(#cakeSponge)" stroke="#a97854" stroke-width="1.5"/>
+        <path d="M129 124q51-14 102 0l-2 12q-10 5-15-1t-11 0q-8 7-16 0t-13 0q-8 7-15 0t-12 0q-8 6-16 0z" fill="url(#cakeCream)" stroke="#bd9b75" stroke-width="1.3"/>
+        <path d="M162 119q-4-10 3-17m30 17q4-10-3-17" fill="none" stroke="#6c8c59" stroke-linecap="round" stroke-width="4"/>
+        <path d="M180 98c-13 10-16 21-8 29 5 5 12 5 17 0 8-8 3-20-9-29z" fill="url(#cakeBerry)" stroke="#984c43" stroke-width="1"/>
+        <path d="M179 102q-13-7-17 1 9 2 17 5m3-5q13-7 17 1-9 2-17 5" fill="#72885b"/>
+        <g fill="#f5dcae" opacity=".9">
+          <ellipse cx="176" cy="111" rx="1.5" ry="2.4" transform="rotate(-20 176 111)"/>
+          <ellipse cx="185" cy="115" rx="1.5" ry="2.4" transform="rotate(18 185 115)"/>
+          <ellipse cx="179" cy="122" rx="1.5" ry="2.4"/>
+        </g>
+        <path d="M105 228h8m134 0h8M128 177h6m92 0h6" stroke="#fff9ee" stroke-linecap="round" stroke-width="2" opacity=".8"/>
+      </svg>
+      <em>✦</em><em>✦</em><em>✦</em>
+    </div>
   </div>
   <div class="promises">
     <div class="box"><h3 data-i="p1t"></h3><p data-i="p1d"></p></div>
@@ -99,6 +148,6 @@
 <footer data-i="foot"></footer>
 <div class="modal hide" id="thanks" role="dialog" aria-modal="true"><div class="box"><div class="big">💌</div><h3 data-i="tkT"></h3><p data-i="tkD"></p><button class="btn" id="tkOk" data-i="tkOk"></button></div></div>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261128-8"></script>
 </body>
 </html>
