@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petit Nuage – Pâtisserie</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-m="a">
+<div id="wipe" data-m="a" aria-hidden="true"><i></i><i></i><i></i><i></i><b>🎂</b></div>
+<header>
+  <span class="logo">☁️ Petit Nuage</span>
+  <nav aria-label="Menu">
+    <button data-go="home"><span class="ic">🏠</span><span data-i="nHome"></span></button>
+    <button data-go="cakes"><span class="ic">🍰</span><span data-i="nCakes"></span></button>
+    <button data-go="custom"><span class="ic">✍️</span><span data-i="nCustom"></span></button>
+    <button data-go="allerg"><span class="ic">🌾</span><span data-i="nAllerg"></span></button>
+    <button data-go="about"><span class="ic">☁️</span><span data-i="nAbout"></span></button>
+    <button data-go="order"><span class="ic">💬</span><span data-i="nOrder"></span></button>
+  </nav>
+  <div class="langs"><button data-lang="0">FR</button><button data-lang="1">EN</button><button data-lang="2">עב</button></div>
+</header>
+<div class="ticker" aria-hidden="true"><span>🍮 Flan · 🥧 Tarte · 🍫 Brownies · 🍪 Cookies · 🧁 Chouquettes · 🎂 Layer cake · 🍓 Fraisier · 🍮 Flan · 🥧 Tarte · 🍫 Brownies · 🍪 Cookies · 🧁 Chouquettes · 🎂 Layer cake · 🍓 Fraisier · </span></div>
+<main>
+<section class="v" id="home">
+  <div class="hero">
+    <div><h1 data-i="hTitle"></h1><p data-i="hText"></p>
+      <div class="row"><button class="btn" data-go="cakes" data-i="hB1"></button><button class="btn alt" data-go="order" data-i="hB2"></button></div></div>
+    <div class="cloud" aria-hidden="true">🎂<em>🍓</em><em>🧁</em><em>🍪</em></div>
+  </div>
+  <div class="promises">
+    <div class="box"><h3 data-i="p1t"></h3><p data-i="p1d"></p></div>
+    <div class="box"><h3 data-i="p2t"></h3><p data-i="p2d"></p></div>
+    <div class="box"><h3 data-i="p3t"></h3><p data-i="p3d"></p></div>
+  </div>
+</section>
+<section class="v" id="cakes">
+  <h2 class="title" data-i="cTitle"></h2><p class="sub" data-i="cSub"></p>
+  <div class="filters" id="cats"></div><div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="warn" data-i="cWarn"></p>
+</section>
+<section class="v" id="custom">
+  <h2 class="title" data-i="uTitle"></h2><p class="sub" data-i="uSub"></p>
+  <div class="opts">
+    <div class="box opt"><div class="ico">✍️</div><h3 data-i="u1t"></h3><p data-i="u1d"></p><div class="plaque" data-i="u1s"></div><button class="btn" data-go="order" data-i="uBtn"></button></div>
+    <div class="box opt"><div class="ico">🎀</div><h3 data-i="u2t"></h3><p data-i="u2d"></p><div class="plaque" data-i="u2s"></div><button class="btn" data-go="order" data-i="uBtn"></button></div>
+  </div>
+  <p class="warn" data-i="uWarn"></p>
+</section>
+<section class="v" id="allerg">
+  <h2 class="title" data-i="aTitle"></h2><p class="sub" data-i="aSub"></p>
+  <div class="grid algs" id="algrid"></div>
+  <p class="warn" data-i="aWarn"></p>
+</section>
+<section class="v" id="about">
+  <h2 class="title" data-i="abTitle"></h2>
+  <p class="sub" data-i="abSub"></p>
+  <div class="opts">
+    <div class="box opt"><div class="ico">🏠</div><h3 data-i="ab1t"></h3><p data-i="ab1d"></p></div>
+    <div class="box opt"><div class="ico">✡️</div><h3 data-i="ab2t"></h3><p data-i="ab2d"></p></div>
+    <div class="box opt"><div class="ico">🎨</div><h3 data-i="ab3t"></h3><p data-i="ab3d"></p></div>
+  </div>
+  <div class="row"><button class="btn" data-go="cakes" data-i="hB1"></button><button class="btn alt" data-go="order" data-i="hB2"></button></div>
+</section>
+<section class="v" id="order">
+  <h2 class="title" data-i="oTitle"></h2><p class="sub" data-i="oSub"></p>
+  <form id="f" autocomplete="off">
+    <fieldset><legend data-i="g1"></legend>
+      <label><span data-i="lCake"></span><select id="cake"></select></label>
+      <label><span id="qlab"></span><span class="stepper"><button type="button" id="minus" aria-label="-">−</button><input type="number" id="ppl" min="1" max="300" value="8"><button type="button" id="plus" aria-label="+">+</button></span></label>
+      <label><span data-i="lKos"></span><select id="kos"></select></label>
+      <p class="note" id="kosnote"></p>
+    </fieldset>
+    <fieldset><legend data-i="g2"></legend>
+      <label><span data-i="lMsg"></span><input type="text" id="msg" maxlength="40" data-ph="phMsg"></label>
+      <div class="checks"><label><input type="checkbox" id="pl"><span data-i="lPl"></span></label></div>
+      <div id="plbox" class="hide"><label><span data-i="lPlt"></span><input type="text" id="pltxt" maxlength="60"></label><label><span data-i="lPle"></span><input type="text" id="plev"></label></div>
+    </fieldset>
+    <fieldset><legend data-i="g3"></legend>
+      <div class="checks" id="alchecks"></div>
+      <label><span data-i="lAlo"></span><input type="text" id="alo"></label>
+    </fieldset>
+    <fieldset><legend data-i="g4"></legend>
+      <div class="two"><label><span data-i="lDate"></span><input type="date" id="date"></label><label><span data-i="lTime"></span><input type="time" id="time" step="900"></label></div>
+      <label><span data-i="lMode"></span><select id="mode"></select></label>
+      <label id="addrw" class="hide"><span data-i="lAddr"></span><input type="text" id="addr"></label>
+    </fieldset>
+    <fieldset><legend data-i="g5"></legend>
+      <label><span data-i="lName"></span><input type="text" id="name"></label>
+      <label><span data-i="lRem"></span><textarea id="rem" rows="2"></textarea></label>
+    </fieldset>
+    <a class="btn wa" id="send" href="#order" target="_blank" rel="noopener" data-i="send"></a>
+    <p class="note" data-i="oNote"></p>
+  </form>
+</section>
+</main>
+<footer data-i="foot"></footer>
+<div class="modal hide" id="thanks" role="dialog" aria-modal="true"><div class="box"><div class="big">💌</div><h3 data-i="tkT"></h3><p data-i="tkD"></p><button class="btn" id="tkOk" data-i="tkOk"></button></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
